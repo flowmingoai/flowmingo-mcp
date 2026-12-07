@@ -9,6 +9,9 @@
           "auth": {
             "type": "oauth",
             "client": { "mode": "dcr" },
+            "authorizationUrl": "https://mcp.flowmingo.ai/oauth/authorize",
+            "tokenUrl": "https://mcp.flowmingo.ai/oauth/token",
+            "registrationUrl": "https://mcp.flowmingo.ai/oauth/register",
             "defaultScopes": ["read_hiring", "read_candidates", "write_pipeline", "invite_candidates"]
           }
         }
