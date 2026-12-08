@@ -5,7 +5,7 @@
   "description": "Review candidates and move them through your Flowmingo hiring pipeline: AI interview results, comparisons, invites, stage moves and rejects, with a person approving anything that emails a candidate.",
   "author": {
     "name": "Flowmingo",
-    "email": "contact@flowmingo.ai"
+    "email": "support@flowmingo.ai"
   },
   "homepage": "https://flowmingo.ai/integration/mcp",
   "repository": "https://github.com/flowmingoai/flowmingo-mcp",

@@ -74,7 +74,7 @@ Everything is scoped to your organisation. The API, webhooks and this MCP server
   you authorised it with in **Settings → Integrations → API Keys**.
 - Data is scoped to your organisation: the assistant can never see another company's data.
 - Every request to `/mcp` is Origin-checked, and each session is bound to the credential that opened it.
-- Privacy policy: <https://flowmingo.ai/privacy-policy> · Support: contact@flowmingo.ai
+- Privacy policy: <https://flowmingo.ai/privacy-policy> · Support: support@flowmingo.ai
 
 ## Contents
 
