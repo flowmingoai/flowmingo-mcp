@@ -1,7 +1,7 @@
 # Flowmingo MCP server
 
 Connect Claude, ChatGPT, Gemini, Cursor, VS Code or any MCP client to your [Flowmingo](https://flowmingo.ai) hiring data.
-Flowmingo is a free AI hiring platform: AI interviews, CV screening, skills tests and an applicant tracking board. This
+A powerful AI hiring platform with a Free Forever Plan, built for BPOs, recruitment agencies, staffing firms and high-volume hiring teams. This
 remote MCP server lets an AI assistant read your company's job posts, hiring projects, candidates and assessment results,
 answer questions about your hiring in plain words, and prepare actions such as inviting, moving or rejecting candidates.
 
