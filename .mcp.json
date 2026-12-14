@@ -2,7 +2,7 @@
   "mcpServers": {
     "flowmingo": {
       "type": "http",
-      "url": "https://mcp.flowmingo.ai/mcp"
+      "url": "https://mcp.flowmingo.ai/mcp/records"
     }
   }
 }

@@ -2,9 +2,10 @@
   "name": "flowmingo",
   "displayName": "Flowmingo",
   "version": "1.0.0",
-  "description": "Review candidates and move them through your Flowmingo hiring pipeline from a conversation: AI interview results, comparisons, invites, stage moves and rejects, with a person approving anything that emails a candidate.",
+  "description": "Search your Flowmingo hiring pipeline and keep its records up to date from a conversation: find jobs and candidates, see who is at each stage, send invitations, move stages and add tags. Anything that emails a candidate, and every removal, waits for a person to approve it. It never reads assessment results or scores.",
   "author": {
     "name": "Flowmingo",
+    "email": "contact@flowmingo.ai",
     "url": "https://flowmingo.ai"
   },
   "homepage": "https://flowmingo.ai/integration/mcp",

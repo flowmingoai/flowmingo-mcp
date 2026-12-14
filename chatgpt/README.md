@@ -1,14 +1,15 @@
 # ChatGPT plugin package
 
 `plugin.json` and `mcp.json` in this folder are the ChatGPT plugin (Agent Plugins format) submitted at
-platform.openai.com/plugins. The skills are the repository's own `skills/`, so the Claude plugin and this one never drift.
+platform.openai.com/plugins. It uses the full connector (`/mcp`), so its skills are the repository's `full/skills/`, the
+same ones the Cursor plugin uses. The root `skills/` belong to the Claude plugin, whose connector is the records address.
 
 ## Build the ZIP
 
 Make a folder holding, at its top level:
 
 1. `plugin.json` and `mcp.json` from this folder;
-2. a copy of the repository's `skills/` folder;
+2. a copy of the repository's `full/skills/` folder, named `skills/`;
 3. an `assets/` folder with the plugin icon from `.claude-plugin/` saved under the two names that `plugin.json` gives
    for `logo` and `composerIcon`.
 

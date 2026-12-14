@@ -2,7 +2,7 @@
   "name": "flowmingo",
   "displayName": "Flowmingo",
   "version": "1.0.0",
-  "description": "Review candidates and move them through your Flowmingo hiring pipeline: AI interview results, comparisons, invites, stage moves and rejects, with a person approving anything that emails a candidate.",
+  "description": "Review candidates and move them through your Flowmingo hiring pipeline: AI interview results, invites, stage moves and rejects. Anything that emails a candidate, every reject and every removal waits for a person to approve it.",
   "author": {
     "name": "Flowmingo",
     "email": "contact@flowmingo.ai"
@@ -14,7 +14,7 @@
   "keywords": ["flowmingo", "hiring", "recruiting", "ats", "ai-interview", "candidates", "mcp"],
   "category": "integrations",
   "tags": ["flowmingo", "recruiting", "ats", "mcp"],
-  "skills": "./skills/",
+  "skills": "./full/skills/",
   "mcpServers": {
     "flowmingo": {
       "type": "http",

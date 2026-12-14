@@ -9,6 +9,8 @@ This repository holds no server code: the server is hosted by Flowmingo. It hold
 a Claude plugin, a Cursor plugin, a ChatGPT plugin package, a Gemini CLI extension and setup notes for agents (`llms-install.md`).
 
 - **Server URL:** `https://mcp.flowmingo.ai/mcp` (Streamable HTTP; there is no SSE endpoint)
+- **Records address:** `https://mcp.flowmingo.ai/mcp/records`, the connector listed in Claude's directory and used by the
+  Claude plugin. It searches the pipeline and keeps its records (see below), and never reads assessment results or scores.
 - **Full setup guide for every client:** <https://flowmingo.ai/integration/mcp>
 - **Official MCP Registry:** `ai.flowmingo/flowmingo` ([server.json](server.json))
 
@@ -57,6 +59,8 @@ Verify it works: ask *"list my open jobs."*
 
 ## What the assistant can do
 
+On the full connector (`/mcp`):
+
 - **Read:** ask questions about your hiring data, list job posts, projects, assessments and the pipeline, read assessment
   results and scores, look up and compare candidates.
 - **Act, with a person's approval:** invite candidates to an assessment, move them between stages, reject or remove
@@ -66,6 +70,18 @@ Verify it works: ask *"list my open jobs."*
 - **Create and publish (opt-in):** with two extra permissions switched on by an Owner or Admin, create hiring projects and
   assessments and publish, close or boost a job post.
 
+On the records address (`/mcp/records`), a smaller set for search and record-keeping:
+
+- **Find:** job posts, hiring projects, assessments and stages; how many applications sit at each stage; who is at a stage,
+  newest first; who still has an assessment to complete; a candidate looked up by exact email, with contact details and CV
+  link.
+- **Keep the records, with a person's approval:** invite candidates to an assessment, move them between stages, remove
+  applications from a project, pause an invitation's reminders. Anything that emails a candidate, and every removal, waits
+  until a person approves it at a signed-in Flowmingo link.
+- **Small reversible changes:** tags, and stage moves that email nobody, previewed first and undoable for 24 hours; an
+  invitation scheduled for later can be cancelled before it goes out.
+- It never reads or produces assessment results, scores, rankings or shortlists, and it cannot rate or reject candidates.
+
 Everything is scoped to your organisation. The API, webhooks and this MCP server are free on every Flowmingo plan.
 
 ## Security and privacy
@@ -73,16 +89,17 @@ Everything is scoped to your organisation. The API, webhooks and this MCP server
 - With OAuth the assistant gets a short-lived access token, never your key. To cut an assistant off, delete the API key
   you authorised it with in **Settings → Integrations → API Keys**.
 - Data is scoped to your organisation: the assistant can never see another company's data.
-- Every request to `/mcp` is Origin-checked, and each session is bound to the credential that opened it.
+- Every request to either address is Origin-checked, and each session is bound to the credential and the address that
+  opened it.
 - Privacy policy: <https://flowmingo.ai/privacy-policy> · Support: contact@flowmingo.ai
 
 ## Contents
 
 | Path | For |
 | --- | --- |
-| `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` | the Claude plugin: the connector plus two skills for reviewing and acting on candidates |
-| `.cursor-plugin/plugin.json` (with the same `skills/`) | the Cursor plugin |
-| `chatgpt/` | the ChatGPT plugin package and how to build its ZIP |
+| `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` | the Claude plugin: the records address plus two skills for finding and acting on candidates |
+| `.cursor-plugin/plugin.json`, `full/skills/` | the Cursor plugin: the full connector plus two skills for reviewing and acting on candidates |
+| `chatgpt/` | the ChatGPT plugin package (full connector, `full/skills/`) and how to build its ZIP |
 | `gemini-extension.json`, `GEMINI.md` | the Gemini CLI extension |
 | `llms-install.md` | setup steps an agent such as Cline can follow |
 | `server.json` | the entry on the official MCP Registry (`ai.flowmingo/flowmingo`) |
