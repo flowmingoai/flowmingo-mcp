@@ -1,18 +1,11 @@
-# Flowmingo MCP server
+# Flowmingo plugin for Claude
 
-Connect Claude, ChatGPT, Gemini, Cursor, VS Code or any MCP client to your [Flowmingo](https://flowmingo.ai) hiring data.
-Flowmingo is a free AI hiring platform: AI interviews, CV screening, skills tests and an applicant tracking board. This
-remote MCP server lets an AI assistant read your company's job posts, hiring projects, candidates and assessment results,
-answer questions about your hiring in plain words, and prepare actions such as inviting, moving or rejecting candidates.
+Search your [Flowmingo](https://flowmingo.ai) hiring pipeline and keep its records up to date from a conversation with
+Claude. Flowmingo is a free AI hiring platform: AI interviews, CV screening, skills tests and an applicant tracking board.
 
-This repository holds no server code: the server is hosted by Flowmingo. It holds what the AI directories need to list it,
-a Claude plugin, a Cursor plugin, a ChatGPT plugin package, a Gemini CLI extension and setup notes for agents (`llms-install.md`).
-
-- **Server URL:** `https://mcp.flowmingo.ai/mcp` (Streamable HTTP; there is no SSE endpoint)
-- **Records address:** `https://mcp.flowmingo.ai/mcp/records`, the connector listed in Claude's directory and used by the
-  Claude plugin. It searches the pipeline and keeps its records (see below), and never reads assessment results or scores.
-- **Full setup guide for every client:** <https://flowmingo.ai/integration/mcp>
-- **Official MCP Registry:** `ai.flowmingo/flowmingo` ([server.json](server.json))
+The plugin connects Claude to Flowmingo's records connector, `https://mcp.flowmingo.ai/mcp/records` (declared in
+[`.mcp.json`](.mcp.json)), and adds two skills. The server is hosted by
+Flowmingo; this repository holds no server code.
 
 ## What you need
 
@@ -22,87 +15,48 @@ actions. A complete key starts with `fl_live_`, then the key's public name, a do
 
 ## Sign in
 
-- **OAuth (recommended):** add the server URL to your client. It registers itself (Dynamic Client Registration, PKCE) and
-  opens a Flowmingo page where you paste your API key. The assistant never receives the key.
-- **Static key:** send it as a header, `x-api-key: fl_YOUR_KEY` or `Authorization: Bearer fl_YOUR_KEY`.
-
-## Quick start
-
-**Claude (claude.ai, Claude Desktop, Cowork):** open **Plugins** (Desktop: **Settings → Customize → Connectors**),
-click **Add → Add custom connector**, name it `Flowmingo`, paste the URL and click **Continue**, keep the detected
-settings and click **Add**, then paste your key on the Flowmingo page.
-
-**ChatGPT:** open **Plugins → Add → Add custom MCP server**, name it `Flowmingo`, paste the URL, keep **OAuth**, and under
-**Advanced OAuth settings** untick `create_project` and `create_assessment` unless you want ChatGPT to create projects and
-assessments. Tick the risk box, click **Create as a plugin**, then **Continue to Flowmingo** and paste your key.
-
-**Claude Code:**
-
-```bash
-claude mcp add --transport http flowmingo https://mcp.flowmingo.ai/mcp
-claude mcp login flowmingo
-```
-
-**Codex (CLI, IDE extension, ChatGPT desktop app):**
-
-```bash
-codex mcp add flowmingo --url https://mcp.flowmingo.ai/mcp
-codex mcp login flowmingo
-```
-
-**Gemini CLI:** `gemini extensions install https://github.com/flowmingoai/flowmingo-mcp`, then run `gemini` and sign in
-when asked.
-
-**Cursor, VS Code, Windsurf, Zed, Cline, Continue, Antigravity:** see the guide, which has a snippet for each.
+The first time Claude uses the connector, it opens a Flowmingo page where you paste your API key (OAuth with Dynamic
+Client Registration and PKCE). Claude never receives the key.
 
 Verify it works: ask *"list my open jobs."*
 
-## What the assistant can do
-
-On the full connector (`/mcp`):
-
-- **Read:** ask questions about your hiring data, list job posts, projects, assessments and the pipeline, read assessment
-  results and scores, look up and compare candidates.
-- **Act, with a person's approval:** invite candidates to an assessment, move them between stages, reject or remove
-  applications. Anything that emails a candidate, every reject and every removal waits until a person approves it at a
-  signed-in Flowmingo link; the assistant cannot approve it, and a yes typed in the chat does not count.
-- **Small reversible changes:** notes, ratings, shortlist marks and tags, previewed first and undoable for 24 hours.
-- **Create and publish (opt-in):** with two extra permissions switched on by an Owner or Admin, create hiring projects and
-  assessments and publish, close or boost a job post.
-
-On the records address (`/mcp/records`), a smaller set for search and record-keeping:
+## What Claude can do
 
 - **Find:** job posts, hiring projects, assessments and stages; how many applications sit at each stage; who is at a stage,
   newest first; who still has an assessment to complete; a candidate looked up by exact email, with contact details and CV
   link.
 - **Keep the records, with a person's approval:** invite candidates to an assessment, move them between stages, remove
   applications from a project, pause an invitation's reminders. Anything that emails a candidate, and every removal, waits
-  until a person approves it at a signed-in Flowmingo link.
+  until a person approves it at a signed-in Flowmingo link; Claude cannot approve it, and a yes typed in the chat does not
+  count.
 - **Small reversible changes:** tags, and stage moves that email nobody, previewed first and undoable for 24 hours; an
   invitation scheduled for later can be cancelled before it goes out.
 - It never reads or produces assessment results, scores, rankings or shortlists, and it cannot rate or reject candidates.
 
-Everything is scoped to your organisation. The API, webhooks and this MCP server are free on every Flowmingo plan.
+Everything is scoped to your organisation. The API, webhooks and this connector are free on every Flowmingo plan.
+
+## Tools
+
+| Group | Tools |
+| --- | --- |
+| Find | `whoami`, `list_projects`, `get_project`, `list_job_posts`, `get_job_post`, `get_job_post_publication`, `list_interview_sets`, `list_stages`, `list_upcoming_interviews`, `get_candidate`, `list_candidates`, `list_pipeline`, `hiring_overview` |
+| Keep the records | `invite_candidates`, `cancel_scheduled_invite`, `pause_invitation_reminders`, `move_application_stage`, `remove_application`, `tag_candidate` |
+| Follow a change | `change_status`, `cancel_change`, `undo_change` |
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| `find-candidates` | find jobs, hiring projects and candidates: open jobs, applications per stage, who is at a stage, who still has an assessment to complete, a candidate's contact details |
+| `act-on-candidates` | invite candidates, move them to another stage, remove them from a hiring project, tag them, cancel or pause an invitation, check or undo a change |
 
 ## Security and privacy
 
-- With OAuth the assistant gets a short-lived access token, never your key. To cut an assistant off, delete the API key
-  you authorised it with in **Settings → Integrations → API Keys**.
-- Data is scoped to your organisation: the assistant can never see another company's data.
-- Every request to either address is Origin-checked, and each session is bound to the credential and the address that
-  opened it.
+- With OAuth Claude gets a short-lived access token, never your key. To cut Claude off, delete the API key you authorised
+  it with in **Settings → Integrations → API Keys**.
+- Data is scoped to your organisation: Claude can never see another company's data.
+- Every request is Origin-checked, and each session is bound to the credential that opened it.
 - Privacy policy: <https://flowmingo.ai/privacy-policy> · Support: contact@flowmingo.ai
-
-## Contents
-
-| Path | For |
-| --- | --- |
-| `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` | the Claude plugin: the records address plus two skills for finding and acting on candidates |
-| `.cursor-plugin/plugin.json`, `full/skills/` | the Cursor plugin: the full connector plus two skills for reviewing and acting on candidates |
-| `chatgpt/` | the ChatGPT plugin package (full connector, `full/skills/`) and how to build its ZIP |
-| `gemini-extension.json`, `GEMINI.md` | the Gemini CLI extension |
-| `llms-install.md` | setup steps an agent such as Cline can follow |
-| `server.json` | the entry on the official MCP Registry (`ai.flowmingo/flowmingo`) |
 
 ## License
 
