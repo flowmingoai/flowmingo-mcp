@@ -3,20 +3,19 @@
 Search your [Flowmingo](https://flowmingo.ai) hiring pipeline and keep its records up to date from a conversation with
 Claude. Flowmingo is a free AI hiring platform: AI interviews, CV screening, skills tests and an applicant tracking board.
 
-The plugin connects Claude to Flowmingo's records connector, `https://mcp.flowmingo.ai/mcp/records` (declared in
-[`.mcp.json`](.mcp.json)), and adds two skills. The server is hosted by
-Flowmingo; this repository holds no server code.
+The plugin connects Claude to Flowmingo's records connector at `https://mcp.flowmingo.ai/mcp/records` and adds two
+skills. The server is hosted by Flowmingo; this repository holds no server code.
 
 ## What you need
 
-A Flowmingo company account (free) and an API key from **Settings → Integrations → API Keys**, created by an Owner or an
-Admin. Tick **Read hiring data** and **Read candidates**; add **Manage pipeline** and **Invite candidates** for the
-actions. A complete key starts with `fl_live_`, then the key's public name, a dot and a long secret.
+A Flowmingo company account (free) and a Flowmingo API key, which an Owner or an Admin creates in Flowmingo under
+**Integrations → API Keys**. Tick **Read hiring data** and **Read candidates**; add **Manage pipeline** and **Invite
+candidates** for the actions.
 
 ## Sign in
 
-The first time Claude uses the connector, it opens a Flowmingo page where you paste your API key (OAuth with Dynamic
-Client Registration and PKCE). Claude never receives the key.
+The first time Claude uses the connector, it opens a Flowmingo page where you paste your API key. Claude never receives
+the key.
 
 Verify it works: ask *"list my open jobs."*
 
@@ -33,7 +32,7 @@ Verify it works: ask *"list my open jobs."*
   invitation scheduled for later can be cancelled before it goes out.
 - It never reads or produces assessment results, scores, rankings or shortlists, and it cannot rate or reject candidates.
 
-Everything is scoped to your organisation. The API, webhooks and this connector are free on every Flowmingo plan.
+Everything is scoped to your organisation. Flowmingo, including this connector, is free on every plan.
 
 ## Tools
 
@@ -52,11 +51,11 @@ Everything is scoped to your organisation. The API, webhooks and this connector 
 
 ## Security and privacy
 
-- With OAuth Claude gets a short-lived access token, never your key. To cut Claude off, delete the API key you authorised
-  it with in **Settings → Integrations → API Keys**.
+- Claude only ever holds short-lived access, never your API key. To cut Claude off, delete the API key you signed in with,
+  in Flowmingo under **Integrations → API Keys**.
 - Data is scoped to your organisation: Claude can never see another company's data.
-- Every request is Origin-checked, and each session is bound to the credential that opened it.
-- Privacy policy: <https://flowmingo.ai/privacy-policy> · Support: contact@flowmingo.ai
+- Every request is Origin-checked, and each session is bound to the API key that opened it.
+- [Privacy policy](https://flowmingo.ai/privacy-policy) · Support: contact@flowmingo.ai
 
 ## License
 
